@@ -27,10 +27,10 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 <div id="sheet" role="dialog" aria-modal="true" hidden><button class="x" id="sh-x" aria-label="Close">×</button><div id="sh-b"></div></div>
 <script>
 (function(){"use strict";
-var DATA=null,BY={},NS="http://www.w3.org/2000/svg",NW=110,NH=60,RH=104,TOP=10;
+var DATA=null,BY={},NS="http://www.w3.org/2000/svg",NW=150,NH=72,RH=168,TOP=10;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
-function CX(c){return 6+NW/2+c*(NW+14);}
+function CX(c){return 40+NW/2+c*(NW+56);}
 function wrap(s,max){var w=String(s).split(/\s+/),out=[],cur="";w.forEach(function(x){if((cur+" "+x).trim().length>max&&cur){out.push(cur);cur=x;}else cur=(cur+" "+x).trim();});if(cur)out.push(cur);return out.slice(0,3);}
 var stage=document.getElementById("stage"),svg=null,TW=0,TH=0,view={x:0,y:0,k:1};
 function apply(){if(svg)svg.style.transform="translate("+view.x+"px,"+view.y+"px) scale("+view.k+")";}
@@ -57,12 +57,12 @@ function draw(){
  var g0=Math.min.apply(null,ps.map(function(p){return p.gen;})),g1=Math.max.apply(null,ps.map(function(p){return p.gen;}));
  var used={};ps.forEach(function(p){if(p.col==null){var c=0;while(used[p.gen+":"+c])c++;p.col=c;}used[p.gen+":"+p.col]=1;});
  var maxc=Math.max.apply(null,ps.map(function(p){return p.col;}));
- TW=CX(maxc)+NW/2+6;TH=TOP+(g1-g0)*RH+NH+12;
+ TW=CX(maxc)+NW/2+160;TH=TOP+(g1-g0)*RH+NH+160;
  stage.innerHTML="";svg=el("svg",{width:TW,height:TH,viewBox:"0 0 "+TW+" "+TH},stage);
  var gl=el("g",{},svg),gn=el("g",{},svg),ids={};ps.forEach(function(p){ids[p.id]=p;});
- ps.forEach(function(p){var s=p.spouse&&ids[p.spouse.id];if(s&&p.col<s.col&&p.gen===s.gen){var a=pos(p,g0),b=pos(s,g0),y=a.y+NH/2;
-   el("line",{x1:a.x+NW/2,y1:y-2,x2:b.x-NW/2,y2:y-2,"class":"ln"+(p.spouse.link==="solid"?"":" d")},gl);
-   el("line",{x1:a.x+NW/2,y1:y+2,x2:b.x-NW/2,y2:y+2,"class":"ln"+(p.spouse.link==="solid"?"":" d")},gl);}});
+ ps.forEach(function(p){(p.spouses||(p.spouse?[p.spouse]:[])).forEach(function(sp){var s=ids[sp.id];if(s&&p.col<s.col&&p.gen===s.gen&&Math.abs(p.col-s.col)===1){var a=pos(p,g0),b=pos(s,g0),y=a.y+NH/2;
+   el("line",{x1:a.x+NW/2,y1:y-2,x2:b.x-NW/2,y2:y-2,"class":"ln"+(sp.link==="solid"?"":" d")},gl);
+   el("line",{x1:a.x+NW/2,y1:y+2,x2:b.x-NW/2,y2:y+2,"class":"ln"+(sp.link==="solid"?"":" d")},gl);}});});
  var grp={};
  ps.forEach(function(c){var pr=(c.parents||[]).filter(function(x){return ids[x.id];});if(!pr.length)return;
    var a=ids[pr[0].id],b=pr[1]&&ids[pr[1].id],o,key;
@@ -81,13 +81,14 @@ function draw(){
    var dt=el("text",{x:a.x,y:y0+lines.length*12+1,"text-anchor":"middle","class":"dt"},g);dt.textContent=p.dates||"";
    g.addEventListener("click",function(){open(p.id);});
    g.addEventListener("keydown",function(ev){if(ev.key==="Enter")open(p.id);});});
- fit();}
+ view.k=.62;view.x=stage.clientWidth/2-CX(4)*view.k;view.y=40-(TOP+3*RH)*view.k;apply();}
 function who(id){var p=BY[id];return p?'<a href="#'+esc(id.toLowerCase())+'" data-go="'+esc(id)+'">'+esc(p.name)+"</a>":esc(id);}
 function open(id){var p=BY[id];if(!p)return;var h="<h3>"+esc(p.name)+"</h3><p><strong>"+esc(p.dates||"")+"</strong></p>";
  if(p.summary)h+="<p>"+esc(p.summary)+"</p>";
  var par=(p.parents||[]).filter(function(x){return BY[x.id];});
  if(par.length)h+="<h4>Parents</h4><ul>"+par.map(function(x){return"<li>"+who(x.id)+"</li>";}).join("")+"</ul>";
- if(p.spouse&&BY[p.spouse.id])h+="<h4>Married</h4><ul><li>"+who(p.spouse.id)+"</li></ul>";
+ var sps=(p.spouses||(p.spouse?[p.spouse]:[])).filter(function(x){return BY[x.id];});if(sps.length)h+="<h4>Married</h4><ul>"+sps.map(function(x){return"<li>"+who(x.id)+"</li>";}).join("")+"</ul>";
+ if((p.gaps||[]).length)h+="<h4>Gaps</h4><ul>"+p.gaps.map(function(x){return"<li>"+esc(x)+"</li>";}).join("")+"</ul>";
  var ch=DATA.people.filter(function(c){return(c.parents||[]).some(function(x){return x.id===id;});});
  if(ch.length)h+="<h4>Children</h4><ul>"+ch.map(function(c){return"<li>"+who(c.id)+"</li>";}).join("")+"</ul>";
  if((p.sources||[]).length)h+="<h4>Sources</h4><ul>"+p.sources.map(function(s){return"<li>"+esc(s.label)+(s.ref?' <a href="/catalogue/?q='+encodeURIComponent(s.ref)+'">'+esc(s.ref)+"</a>":"")+"</li>";}).join("")+"</ul>";
