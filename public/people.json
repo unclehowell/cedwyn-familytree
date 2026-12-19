@@ -1,17 +1,23 @@
 {
  "name": "The Williams–Buckler family tree",
  "segment": "familytree",
- "version": "0.5.0",
- "synced_utc": "2026-12-19T02:26:00Z",
+ "version": "0.5.1",
+ "synced_utc": "2026-12-19T12:15:00Z",
  "source": "Cedwyn core catalogue (kind=person) + segment overlay",
  "api": "/api/catalogue?kind=person",
  "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request, or where the public birth index already prints the name; no dates or addresses for the living",
  "versions": [
   {
+   "v": "0.5.1",
+   "date": "19 December 2026",
+   "price": "Free",
+   "change": "Death-notice correction (South Wales Echo, 1 June 1990): William (Billy) Buckler, “beloved younger son” of Frederick and Mary, died 29 May 1990 aged 41 at Llandough Hospital; the 25 August 1948 birth, the 1987 judgment’s “Mr Buckler junior” and the Sep 1948 William B birth-index row (8b 494) moved to Billy; Bucky shown as the elder brother, dying 25 January 1993 (in memoriam notice, 29 January 1993), his birth entry still to confirm; Billy’s death recorded as 29 May 1990 with the probate calendar’s 29 April 1990 and the cited 15 May 1992 left as unresolved conflicts."
+  },
+  {
    "v": "0.5.0",
    "date": "19 December 2026",
    "price": "Free",
-   "change": "Birth-index findings added: three of the five sisters shown as the public GRO birth index prints them (Janet E, born 1947; Helena M, born 1950; Mary D, born 1954), the other two still unnamed; the Sep 1948 William B Buckler row recorded on Bucky’s entry with the matching to the 1987 judgment’s Mr Buckler junior left open; the 1959 ‘Mary Butler’ newspaper item recorded on Mary D’s entry as a hypothesis, not a finding."
+   "change": "Birth-index findings added: three of the five sisters shown as the public GRO birth index prints them (Janet E, born 1947; Helena M, born 1950; Mary D, born 1954), the other two still unnamed; the Sep 1948 William B Buckler row recorded on Bucky’s entry with the matching to the 1987 judgment’s Mr Buckler junior left open; the 1959 ‘Mary Butler’ newspaper item (printed ‘Butler’ kept verbatim) read as Mary Buckler on Mary D’s entry — owner’s correction, 19 December 2026 02:26."
   },
   {
    "v": "0.4.0",
@@ -525,19 +531,19 @@
    "gen": 5,
    "order": 2,
    "col": 2,
-   "dates": "dates not given",
+   "dates": "1948 – 1990",
    "side": "wales",
-   "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). His birth entry is not yet matched: the East Glamorgan birth index 1946–1960 shows one Buckler–Williams son, William B, Sep quarter 1948 (8b 494), shown on this tree against Bucky because the 1987 judgment gives Mr Buckler junior’s birth as 25 August 1948; whether that row is William (Billy) or Bucky is still being matched, and births before 1946 were not searched in this index test.",
+   "summary": "Younger son of Nancy and Fred, brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). The South Wales Echo death notice of 1 June 1990 names him William (Billy) Buckler, late of Great House Farm, Llandough, “beloved younger son of late Frederick and Mary Buckler”, who died at Llandough Hospital on 29 May 1990 aged 41. Aged 41 puts his birth between 30 May 1948 and 29 May 1949; the 1987 judgment gives Mr Buckler junior, the defendant in BP Properties Ltd v Buckler, as born 25 August 1948; and the East Glamorgan birth index shows one Buckler–Williams son, William B, September quarter 1948 (8b 494). All three agree, so the 1948 birth, the September 1948 index row and the 1987 judgment’s Mr Buckler junior are his, not Bucky’s.",
    "parents": [
     {
      "id": "PE-0008",
-     "link": "family",
-     "basis": "Family account: Nancy is the grandson’s grandmother. Record not yet found."
+     "link": "solid",
+     "basis": "The 1 June 1990 death notice calls him the younger son of the late Frederick and Mary Buckler; the 1987 judgment names Mrs Mary Buckler as mother of Mr Buckler junior (EV-0080)."
     },
     {
      "id": "PE-0009",
-     "link": "family",
-     "basis": "As above."
+     "link": "solid",
+     "basis": "As above; the 1987 judgment names Mrs Buckler as wife of Mr Frederick Buckler (EV-0080)."
     }
    ],
    "spouse": {
@@ -552,14 +558,31 @@
     },
     {
      "ref": "CE-2026-0104",
-     "label": "FreeBMD transcription of the GRO birth index, East Glamorgan 1946–1960 (searched 19 December 2026): one Buckler–Williams son — William B, Sep 1948 (8b 494); the index names no parents and gives no exact date"
+     "label": "FreeBMD transcription of the GRO birth index, Births Sep 1948 (>99%): Buckler, William B, mother’s surname Williams, E.Glamorgan 8b 494 — the only Buckler–Williams son in the East Glamorgan index 1946–1960"
+    },
+    {
+     "ref": "EV-0080",
+     "label": "BP Properties Ltd v Buckler [1987] EWCA Civ 2: “having been born on August 25 1948” — Mr Buckler junior, the defendant",
+     "page": "/research/evidence/ev-0080-bp-properties-v-buckler-judgment/"
+    },
+    {
+     "ref": null,
+     "label": "South Wales Echo, 1 June 1990, p.2, Deaths (British Newspaper Archive public snippet, OCR as served; page image not viewed): “BUCKLER William (Billy) late of Great House Farm Llandough suddenly on May 29 at Llandough Hospital aged 41 years Billy beloved younger son of late Frederick and Mary Buckler …”"
+    },
+    {
+     "ref": "EV-0274",
+     "label": "Probate calendar 1991: William Beverley Buckler, died 29 April 1990, administration Llandaff 11 July 1991 — date conflicts with the death notice; unresolved"
     }
    ],
-   "living": true,
-   "born_year": null,
+   "living": false,
+   "born_year": 1948,
    "gaps": [
-    "Birth entry not yet matched: the only 1948 Buckler–Williams son in the East Glamorgan index is William B (Sep quarter 1948, 8b 494), shown against Bucky pending the matching of the 1987 judgment’s Mr Buckler junior (born 25 August 1948); births before 1946 were not searched"
-   ]
+    "Death date: 29 May 1990 at Llandough Hospital, aged 41, as printed in the South Wales Echo death notice of 1 June 1990; the probate calendar (EV-0274) records 29 April 1990, and the South Wales Police internal review material cites a corrected date of 15 May 1992 — unresolved",
+    "Exact birth date 25 August 1948 is from the 1987 judgment; the birth index gives the quarter and district only"
+   ],
+   "born": "25 Aug 1948",
+   "died": "29 May 1990",
+   "place": "Great House Farm, Llandough"
   },
   {
    "id": "LV-0003",
@@ -588,47 +611,47 @@
   {
    "gen": 5,
    "order": 3,
-   "born": "25 Aug 1948",
-   "died": "1990",
-   "dates": "1948 – 1990",
-   "place": "Great House Farm, Llandough, until 1988",
+   "born": null,
+   "died": "25 Jan 1993",
+   "dates": "d. 25 Jan 1993",
+   "place": "Great House Farm, Llandough",
    "side": "wales",
-   "summary": "Son of Nancy and Fred, and brother of William (Billy), in the family account (27 Oct 2026). This tree earlier showed this son as William Beverley (Billy) Buckler. The 1987 judgment’s “Mr Buckler junior” (born 25 August 1948, defendant in BP Properties Ltd v Buckler) and the 1990 probate entry for a William Beverley Buckler are being matched between the two brothers. The public birth index shows one Buckler birth with a mother’s surname Williams for a son in East Glamorgan 1946–1960: William B Buckler, registered in the September quarter of 1948 (8b 494), which matches the judgment’s date.",
+   "summary": "Elder son of Nancy and Fred, and brother of William (Billy), in the family account (27 Oct 2026). This tree earlier showed this son as William Beverley (Billy) Buckler. The South Wales Echo death notice of 1 June 1990 names William (Billy) as the younger son, so this brother was the elder; it also puts the 1987 judgment’s Mr Buckler junior (born 25 August 1948) and the September 1948 birth-index row on Billy, not on Bucky. The South Wales Echo in memoriam notice of 29 January 1993 gives Bucky’s death as 25 January 1993. His birth entry is not yet confirmed: the East Glamorgan birth index shows one earlier Buckler–Williams son, Frederick J, December quarter 1937 (11a 1063), a possible match by position and sex, not proved.",
    "parents": [
     {
      "id": "PE-0008",
-     "link": "solid",
-     "basis": "The 1987 judgment: Mrs Mary Buckler, “mother of Mr Buckler junior”, born 25 August 1948 (EV-0080)."
+     "link": "family",
+     "basis": "Family account, 27 Oct 2026: son of Nancy and Fred."
     },
     {
      "id": "PE-0009",
-     "link": "solid",
-     "basis": "The 1987 judgment names Mrs Buckler as wife of Mr Frederick Buckler and mother of Mr Buckler junior (EV-0080)."
+     "link": "family",
+     "basis": "As above."
     }
    ],
    "sources": [
     {
-     "ref": "EV-0080",
-     "label": "BP Properties Ltd v Buckler [1987] EWCA Civ 2: “having been born on August 25 1948”",
-     "page": "/research/evidence/ev-0080-bp-properties-v-buckler-judgment/"
+     "ref": null,
+     "label": "Family account, 27 Oct 2026"
     },
     {
-     "ref": "EV-0274",
-     "label": "Probate calendar 1991: William Beverley Buckler, died 29 April 1990, administration Llandaff 11 July 1991"
+     "ref": null,
+     "label": "South Wales Echo, 29 January 1993, p.10, in memoriam (British Newspaper Archive public snippet, OCR as served; page image not viewed): “BUCKLER (Bucky) On Jan 25 dearly loved brother of … the late Billy and Mary …”"
     },
     {
-     "ref": "CE-2026-0104",
-     "label": "FreeBMD transcription of the GRO birth index, Births Sep 1948 (>99%): Buckler, William B, mother’s surname Williams, E.Glamorgan 8b 494 (the only son’s row among the four Buckler–Williams births 1947–1954)"
+     "ref": null,
+     "label": "FreeBMD transcription of the GRO birth index, East Glamorgan 1936–1965 (read 19 December 2026): one earlier Buckler–Williams son, Frederick J, Dec quarter 1937 (11a 1063) — possible match, not confirmed"
     }
    ],
    "gaps": [
-    "Which brother the 1987 judgment and the 1990 probate entry refer to: being matched (family account, 27 Oct 2026). The Sep 1948 William B birth-index row is the only 1948 Buckler–Williams birth row; it is shown against this entry because the 1987 judgment gives Mr Buckler junior’s birth as 25 August 1948",
-    "Death date: 29 April 1990 in the probate calendar (a probable match); another family record gives 29 May 1990"
+    "Birth entry: not yet confirmed; the East Glamorgan birth index row for Frederick J (December quarter 1937, 11a 1063) is a possible match by position and sex, not proved",
+    "Death: 25 January 1993, as printed in the 29 January 1993 in memoriam notice; death index entry not yet matched"
    ],
    "living": false,
    "col": 3,
    "id": "PE-0010",
-   "name": "Bucky Buckler"
+   "name": "Bucky Buckler",
+   "born_year": null
   },
   {
    "id": "SIS-0001",
@@ -713,7 +736,7 @@
    "order": 13,
    "dates": "b. 1954",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. The public birth index prints her as Mary D Buckler, mother’s surname Williams, East Glamorgan district, registered in the March quarter of 1954 (8b 462). The family asked that the five daughters not be named, so only the index’s own form of the name is shown here, with her birth year and no exact date or address. The index gives a quarter and district only and names no parents: the link to the farm is a fit, not proof. Hypothesis, not a finding (19 December 2026): that “Mary Butler, aged five”, hurt near her home at Great House Farm in the Western Mail of 27 November 1959, is a misprint for Mary Buckler, born early 1954 and five on 26 November 1959; no Butler birth is indexed in East Glamorgan or Cardiff 1953–54.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. The public birth index prints her as Mary D Buckler, mother’s surname Williams, East Glamorgan district, registered in the March quarter of 1954 (8b 462). The family asked that the five daughters not be named, so only the index’s own form of the name is shown here, with her birth year and no exact date or address. The index gives a quarter and district only and names no parents: the link to the farm is a fit, not proof. Correction (owner’s direction, 19 December 2026 02:26): the Western Mail of 27 November 1959 printed “Mary Butler, aged five”, hurt near her home at Great House Farm; the printed word “Butler” is kept verbatim and is read as Mary Buckler — born early 1954 and five on 26 November 1959, matching this birth entry (March quarter 1954, 8b 462); no Butler birth is indexed in East Glamorgan or Cardiff 1953–54.",
    "parents": [
     {
      "id": "PE-0008",
@@ -733,7 +756,7 @@
     },
     {
      "ref": "CE-2026-0093",
-     "label": "Western Mail, 27 November 1959, p.7 (in brief): “Mary Butler, aged five”, injured in a collision near her home at Great House Farm, Llandough, on 26 November 1959 (BNA public snippet)"
+     "label": "Western Mail, 27 November 1959, p.7 (in brief): “Mary Butler, aged five”, injured in a collision near her home at Great House Farm, Llandough, on 26 November 1959 (BNA public snippet; printed ‘Butler’, read as Mary Buckler — correction 19 December 2026)"
     },
     {
      "ref": "CE-2026-0094",
@@ -748,7 +771,6 @@
    "born_year": 1954,
    "gaps": [
     "Exact birth date and address: not published here (living person); the index gives the quarter and district only",
-    "The 1959 “Mary Butler” newspaper item being Mary Buckler: hypothesis only, supported by the birth index, not proved",
     "Marriage and later life: not yet found"
    ],
    "col": 6
