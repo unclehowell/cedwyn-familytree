@@ -8,10 +8,10 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 #stage:active{cursor:grabbing}
 #stage svg{position:absolute;left:0;top:0;transform-origin:0 0}
 #stage svg text{fill:currentColor;font-family:inherit}
-.nd rect{fill:#fffdf7;stroke:#6b5b3e;stroke-width:1.3}
-@media(prefers-color-scheme:dark){.nd rect{fill:#1b1e25;stroke:#c9b183}}
-.nd.gap rect{stroke:#8b8b95;stroke-dasharray:4 3;fill:transparent}.nd.gap text{fill:#8b8b95;font-style:italic}
-.nd.liv rect{stroke:#8a5a00;stroke-width:2}
+.nd .sil{fill:#8a7a5c}.nd.female .sil{fill:#9a6b7a}.nd.male .sil{fill:#5c6b8a}.future{opacity:.32}.future .sil{fill:#999}.future text{fill:#999;font-style:italic}
+
+.nd.gap .sil{fill:#8b8b95;opacity:.55}.nd.gap text{fill:#8b8b95;font-style:italic}
+.nd.liv .nm{fill:#8a5a00}@media(prefers-color-scheme:dark){.nd.liv .nm{fill:#e0aa4e}}
 .nd{cursor:pointer}.nd .nm{font-size:11px;font-weight:700}.nd .dt{font-size:10px;opacity:.85}
 .ln{fill:none;stroke:#6b5b3e;stroke-width:1.4}.ln.d{stroke-dasharray:5 4;opacity:.85}
 #zoom{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:20}
@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 <div id="sheet" role="dialog" aria-modal="true" hidden><button class="x" id="sh-x" aria-label="Close">×</button><div id="sh-b"></div></div>
 <script>
 (function(){"use strict";
-var DATA=null,BY={},NS="http://www.w3.org/2000/svg",NW=150,NH=72,RH=168,TOP=10;
+var DATA=null,BY={},NS="http://www.w3.org/2000/svg",NW=150,NH=118,RH=196,TOP=10;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function CX(c){return 40+NW/2+c*(NW+56);}
@@ -61,13 +61,13 @@ function draw(){
  TW=CX(maxc)+NW/2+160;TH=TOP+(g1-g0)*RH+NH+160;
  stage.innerHTML="";svg=el("svg",{width:TW,height:TH,viewBox:"0 0 "+TW+" "+TH},stage);
  var gl=el("g",{},svg),gn=el("g",{},svg),ids={};ps.forEach(function(p){ids[p.id]=p;});
- ps.forEach(function(p){(p.spouses||(p.spouse?[p.spouse]:[])).forEach(function(sp){var s=ids[sp.id];if(s&&p.col<s.col&&p.gen===s.gen&&Math.abs(p.col-s.col)===1){var a=pos(p,g0),b=pos(s,g0),y=a.y+NH/2;
-   el("line",{x1:a.x+NW/2,y1:y-2,x2:b.x-NW/2,y2:y-2,"class":"ln"+(sp.link==="solid"?"":" d")},gl);
-   el("line",{x1:a.x+NW/2,y1:y+2,x2:b.x-NW/2,y2:y+2,"class":"ln"+(sp.link==="solid"?"":" d")},gl);}});});
+ ps.forEach(function(p){(p.spouses||(p.spouse?[p.spouse]:[])).forEach(function(sp){var s=ids[sp.id];if(s&&p.col<s.col&&p.gen===s.gen&&Math.abs(p.col-s.col)<1.2){var a=pos(p,g0),b=pos(s,g0),y=a.y+NH/2;
+   el("line",{x1:a.x+36,y1:y-2,x2:b.x-36,y2:y-2,"class":"ln"+(sp.link==="solid"?"":" d")},gl);
+   el("line",{x1:a.x+36,y1:y+2,x2:b.x-36,y2:y+2,"class":"ln"+(sp.link==="solid"?"":" d")},gl);}});});
  var grp={};
  ps.forEach(function(c){var pr=(c.parents||[]).filter(function(x){return ids[x.id];});if(!pr.length)return;
    var a=ids[pr[0].id],b=pr[1]&&ids[pr[1].id],o,key;
-   if(b&&a.gen===b.gen&&Math.abs(a.col-b.col)===1){var pa=pos(a,g0),pb=pos(b,g0);o={x:(pa.x+pb.x)/2,y:pa.y+NH/2+2};key=[a.id,b.id].sort().join("+");}
+   if(b&&a.gen===b.gen&&Math.abs(a.col-b.col)<1.2){var pa=pos(a,g0),pb=pos(b,g0);o={x:(pa.x+pb.x)/2,y:pa.y+NH/2+2};key=[a.id,b.id].sort().join("+");}
    else{var pp=pos(a,g0);o={x:pp.x,y:pp.y+NH};key=a.id;}
    (grp[key]=grp[key]||{o:o,k:[]}).k.push({c:c,d:pr.every(function(x){return x.link!=="solid";})});});
  Object.keys(grp).forEach(function(k){var G=grp[k],o=G.o,cy=pos(G.k[0].c,g0).y,by=cy-16,
@@ -75,13 +75,15 @@ function draw(){
    el("path",{d:"M"+o.x+" "+o.y+"V"+by,"class":"ln"+(allD?" d":"")},gl);
    el("path",{d:"M"+Math.min.apply(null,xs)+" "+by+"H"+Math.max.apply(null,xs),"class":"ln"+(allD?" d":"")},gl);
    G.k.forEach(function(e){var p=pos(e.c,g0);el("path",{d:"M"+p.x+" "+by+"V"+p.y,"class":"ln"+(e.d?" d":"")},gl);});});
- ps.forEach(function(p){var a=pos(p,g0),g=el("g",{"class":"nd"+(p.gap?" gap":"")+(p.living?" liv":""),tabindex:"0",role:"button","aria-label":p.name},gn);
-   el("rect",{x:a.x-NW/2,y:a.y,width:NW,height:NH,rx:8},g);
-   var lines=wrap(p.name,16),y0=a.y+NH/2-(lines.length*12+11)/2+11;
+ function silhouette(g,x,y,sex,sc){var d=sex==="female"?"M0,-26 a13,13 0 1,1 .1,0 M-16,22 C-14,2 -8,-6 0,-6 C8,-6 14,2 16,22 L10,22 C12,8 10,0 7,-4 L-7,-4 C-10,0 -12,8 -10,22 Z M-13,-24 C-18,-8 -17,8 -14,20 L-9,20 C-11,6 -11,-10 -8,-20 Z M13,-24 C18,-8 17,8 14,20 L9,20 C11,6 11,-10 8,-20 Z":"M0,-26 a12,12 0 1,1 .1,0 M-17,22 C-16,4 -9,-5 0,-5 C9,-5 16,4 17,22 Z";el("path",{d:d,"class":"sil",transform:"translate("+x+","+(y+30)+") scale("+(sc||1)+")"},g);}
+ ps.forEach(function(p){var a=pos(p,g0),g=el("g",{"class":"nd "+(p.sex||"")+" "+(p.gap?" gap":"")+(p.living?" liv":""),tabindex:"0",role:"button","aria-label":p.name},gn);
+   silhouette(g,a.x,a.y,p.sex,1);
+   var lines=wrap(p.name,16),y0=a.y+68;
    lines.forEach(function(s,i){var tx=el("text",{x:a.x,y:y0+i*12,"text-anchor":"middle","class":"nm"},g);tx.textContent=s;});
    var dt=el("text",{x:a.x,y:y0+lines.length*12+1,"text-anchor":"middle","class":"dt"},g);dt.textContent=p.dates||"";
    g.addEventListener("click",function(){open(p.id);});
    g.addEventListener("keydown",function(ev){if(ev.key==="Enter")open(p.id);});});
+ ps.forEach(function(p){var has=ps.some(function(c){return(c.parents||[]).some(function(x){return x.id===p.id;});});if(has||p.gap||p.gen>=7)return;if(!(p.living||p.gen<=3))return;var a=pos(p,g0),fx=a.x+72,fy=a.y+RH,g=el("g",{"class":"future"},gn);el("path",{d:"M"+a.x+" "+(a.y+NH-8)+"V"+(fy-14)+"H"+fx,"class":"ln d"},gl);silhouette(g,fx,fy-6,"unknown",.72);var tx=el("text",{x:fx,y:fy+62,"text-anchor":"middle","class":"dt"},g);tx.textContent="child";});
  view.k=.62;view.x=stage.clientWidth/2-CX(4)*view.k;view.y=40-(TOP+3*RH)*view.k;apply();}
 function who(id){var p=BY[id];return p?'<a href="#'+esc(id.toLowerCase())+'" data-go="'+esc(id)+'">'+esc(p.name)+"</a>":esc(id);}
 function open(id){var p=BY[id];if(!p)return;var h="<h3>"+esc(p.name)+"</h3><p><strong>"+esc(p.dates||"")+"</strong></p>";
