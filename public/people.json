@@ -1,12 +1,18 @@
 {
  "name": "The Williams–Buckler family tree",
  "segment": "familytree",
- "version": "0.4.0",
- "synced_utc": "2026-12-18T01:31:00Z",
+ "version": "0.5.0",
+ "synced_utc": "2026-12-19T02:26:00Z",
  "source": "Cedwyn core catalogue (kind=person) + segment overlay",
  "api": "/api/catalogue?kind=person",
- "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request",
+ "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request, or where the public birth index already prints the name; no dates or addresses for the living",
  "versions": [
+  {
+   "v": "0.5.0",
+   "date": "19 December 2026",
+   "price": "Free",
+   "change": "Birth-index findings added: three of the five sisters shown as the public GRO birth index prints them (Janet E, born 1947; Helena M, born 1950; Mary D, born 1954), the other two still unnamed; the Sep 1948 William B Buckler row recorded on Bucky’s entry with the matching to the 1987 judgment’s Mr Buckler junior left open; the 1959 ‘Mary Butler’ newspaper item recorded on Mary D’s entry as a hypothesis, not a finding."
+  },
   {
    "v": "0.4.0",
    "date": "18 December 2026",
@@ -485,9 +491,9 @@
    "gen": 5,
    "order": 1,
    "col": 0,
-   "dates": "names held back",
+   "dates": "three in the index",
    "side": "wales",
-   "summary": "Nancy and Fred raised seven children in the farmhouse: William (Billy), Bucky and five daughters. The five sisters are listed below without names.",
+   "summary": "Nancy and Fred raised seven children in the farmhouse: William (Billy), Bucky and five daughters. Three of the daughters are shown as the public birth index prints them (Janet E, born 1947; Helena M, born 1950; Mary D, born 1954). The family asked that the five daughters not be named, so no given names beyond the index’s own form are shown, and the other two daughters are listed without names. The index gives a quarter and district only: no address, no father’s name.",
    "parents": [
     {
      "id": "PE-0008",
@@ -504,6 +510,10 @@
     {
      "ref": null,
      "label": "Family account, 27 Oct 2026; E-book The Williams–Buckler Family, v0.1.0 (20 Oct 2026): seven children"
+    },
+    {
+     "ref": "CE-2026-0104",
+     "label": "FreeBMD transcription of the GRO birth index, East Glamorgan 1946–1960 (searched 19 December 2026): four Buckler births with mother’s surname Williams — Janet E Sep 1947 (8b 530), William B Sep 1948 (8b 494), Helena M Sep 1950 (8b 445), Mary D Mar 1954 (8b 462)"
     }
    ],
    "living": true,
@@ -517,7 +527,7 @@
    "col": 2,
    "dates": "dates not given",
    "side": "wales",
-   "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). Records for him are being matched.",
+   "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). His birth entry is not yet matched: the East Glamorgan birth index 1946–1960 shows one Buckler–Williams son, William B, Sep quarter 1948 (8b 494), shown on this tree against Bucky because the 1987 judgment gives Mr Buckler junior’s birth as 25 August 1948; whether that row is William (Billy) or Bucky is still being matched, and births before 1946 were not searched in this index test.",
    "parents": [
     {
      "id": "PE-0008",
@@ -539,10 +549,17 @@
     {
      "ref": null,
      "label": "Family account, 27 Oct 2026"
+    },
+    {
+     "ref": "CE-2026-0104",
+     "label": "FreeBMD transcription of the GRO birth index, East Glamorgan 1946–1960 (searched 19 December 2026): one Buckler–Williams son — William B, Sep 1948 (8b 494); the index names no parents and gives no exact date"
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Birth entry not yet matched: the only 1948 Buckler–Williams son in the East Glamorgan index is William B (Sep quarter 1948, 8b 494), shown against Bucky pending the matching of the 1987 judgment’s Mr Buckler junior (born 25 August 1948); births before 1946 were not searched"
+   ]
   },
   {
    "id": "LV-0003",
@@ -576,7 +593,7 @@
    "dates": "1948 – 1990",
    "place": "Great House Farm, Llandough, until 1988",
    "side": "wales",
-   "summary": "Son of Nancy and Fred, and brother of William (Billy), in the family account (27 Oct 2026). This tree earlier showed this son as William Beverley (Billy) Buckler. The 1987 judgment’s “Mr Buckler junior” (born 1948, defendant in BP Properties Ltd v Buckler) and the 1990 probate entry for a William Beverley Buckler are being matched between the two brothers.",
+   "summary": "Son of Nancy and Fred, and brother of William (Billy), in the family account (27 Oct 2026). This tree earlier showed this son as William Beverley (Billy) Buckler. The 1987 judgment’s “Mr Buckler junior” (born 25 August 1948, defendant in BP Properties Ltd v Buckler) and the 1990 probate entry for a William Beverley Buckler are being matched between the two brothers. The public birth index shows one Buckler birth with a mother’s surname Williams for a son in East Glamorgan 1946–1960: William B Buckler, registered in the September quarter of 1948 (8b 494), which matches the judgment’s date.",
    "parents": [
     {
      "id": "PE-0008",
@@ -598,10 +615,14 @@
     {
      "ref": "EV-0274",
      "label": "Probate calendar 1991: William Beverley Buckler, died 29 April 1990, administration Llandaff 11 July 1991"
+    },
+    {
+     "ref": "CE-2026-0104",
+     "label": "FreeBMD transcription of the GRO birth index, Births Sep 1948 (>99%): Buckler, William B, mother’s surname Williams, E.Glamorgan 8b 494 (the only son’s row among the four Buckler–Williams births 1947–1954)"
     }
    ],
    "gaps": [
-    "Which brother the 1987 judgment and the 1990 probate entry refer to: being matched (family account, 27 Oct 2026)",
+    "Which brother the 1987 judgment and the 1990 probate entry refer to: being matched (family account, 27 Oct 2026). The Sep 1948 William B birth-index row is the only 1948 Buckler–Williams birth row; it is shown against this entry because the 1987 judgment gives Mr Buckler junior’s birth as 25 August 1948",
     "Death date: 29 April 1990 in the probate calendar (a probable match); another family record gives 29 May 1990"
    ],
    "living": false,
@@ -611,90 +632,126 @@
   },
   {
    "id": "SIS-0001",
-   "name": "Sister",
+   "name": "Janet E Buckler",
    "gen": 5,
    "order": 11,
-   "dates": "dates held back",
+   "dates": "b. 1947",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. The public birth index prints her as Janet E Buckler, mother’s surname Williams, East Glamorgan district, registered in the September quarter of 1947 (8b 530). The family asked that the five daughters not be named, so only the index’s own form of the name is shown here, with her birth year and no exact date or address. The index gives a quarter and district only and names no parents: the link to the farm is a fit, not proof.",
    "parents": [
     {
      "id": "PE-0008",
-     "link": "family",
-     "basis": "Family account, 27 Oct 2026: five daughters."
+     "link": "dashed",
+     "basis": "GRO birth index (FreeBMD transcription), Sep quarter 1947, East Glamorgan: mother’s surname Williams; the family account of seven children, including five daughters (27 Oct 2026). The index names no parents; a fit, not proof."
     },
     {
      "id": "PE-0009",
-     "link": "family",
+     "link": "dashed",
      "basis": "As above."
     }
    ],
    "sources": [
     {
+     "ref": "CE-2026-0104",
+     "label": "FreeBMD transcription of the GRO birth index, Births Sep 1947 (>99%): Buckler, Janet E, mother’s surname Williams, E.Glamorgan 8b 530"
+    },
+    {
      "ref": null,
-     "label": "Family account, 27 Oct 2026"
+     "label": "Family account, 27 Oct 2026 (five daughters, names held back at the family’s request)"
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": 1947,
+   "gaps": [
+    "Exact birth date and address: not published here (living person); the index gives the quarter and district only",
+    "Marriage and later life: not yet found"
+   ],
+   "col": 4
   },
   {
    "id": "SIS-0002",
-   "name": "Sister",
+   "name": "Helena M Buckler",
    "gen": 5,
    "order": 12,
-   "dates": "dates held back",
+   "dates": "b. 1950",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. The public birth index prints her as Helena M Buckler, mother’s surname Williams, East Glamorgan district, registered in the September quarter of 1950 (8b 445). The family asked that the five daughters not be named, so only the index’s own form of the name is shown here, with her birth year and no exact date or address. The index gives a quarter and district only and names no parents: the link to the farm is a fit, not proof.",
    "parents": [
     {
      "id": "PE-0008",
-     "link": "family",
-     "basis": "Family account, 27 Oct 2026: five daughters."
+     "link": "dashed",
+     "basis": "GRO birth index (FreeBMD transcription), Sep quarter 1950, East Glamorgan, mother’s surname Williams; the family account of seven children, including five daughters (27 Oct 2026). The index names no parents; a fit, not proof."
     },
     {
      "id": "PE-0009",
-     "link": "family",
+     "link": "dashed",
      "basis": "As above."
     }
    ],
    "sources": [
     {
+     "ref": "CE-2026-0104",
+     "label": "FreeBMD transcription of the GRO birth index, Births Sep 1950 (>99%): Buckler, Helena M, mother’s surname Williams, E.Glamorgan 8b 445"
+    },
+    {
      "ref": null,
-     "label": "Family account, 27 Oct 2026"
+     "label": "Family account, 27 Oct 2026 (five daughters, names held back at the family’s request)"
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": 1950,
+   "gaps": [
+    "Exact birth date and address: not published here (living person); the index gives the quarter and district only",
+    "Marriage and later life: not yet found"
+   ],
+   "col": 5
   },
   {
    "id": "SIS-0003",
-   "name": "Sister",
+   "name": "Mary D Buckler",
    "gen": 5,
    "order": 13,
-   "dates": "dates held back",
+   "dates": "b. 1954",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. The public birth index prints her as Mary D Buckler, mother’s surname Williams, East Glamorgan district, registered in the March quarter of 1954 (8b 462). The family asked that the five daughters not be named, so only the index’s own form of the name is shown here, with her birth year and no exact date or address. The index gives a quarter and district only and names no parents: the link to the farm is a fit, not proof. Hypothesis, not a finding (19 December 2026): that “Mary Butler, aged five”, hurt near her home at Great House Farm in the Western Mail of 27 November 1959, is a misprint for Mary Buckler, born early 1954 and five on 26 November 1959; no Butler birth is indexed in East Glamorgan or Cardiff 1953–54.",
    "parents": [
     {
      "id": "PE-0008",
-     "link": "family",
-     "basis": "Family account, 27 Oct 2026: five daughters."
+     "link": "dashed",
+     "basis": "GRO birth index (FreeBMD transcription), Mar quarter 1954, East Glamorgan, mother’s surname Williams; the family account of seven children, including five daughters (27 Oct 2026). The index names no parents; a fit, not proof."
     },
     {
      "id": "PE-0009",
-     "link": "family",
+     "link": "dashed",
      "basis": "As above."
     }
    ],
    "sources": [
     {
+     "ref": "CE-2026-0104",
+     "label": "FreeBMD transcription of the GRO birth index, Births Mar 1954 (>99%): Buckler, Mary D, mother’s surname Williams, E.Glamorgan 8b 462; BUTLER, first name MARY, East Glamorgan and Cardiff, Mar 1953–Dec 1954: no matches"
+    },
+    {
+     "ref": "CE-2026-0093",
+     "label": "Western Mail, 27 November 1959, p.7 (in brief): “Mary Butler, aged five”, injured in a collision near her home at Great House Farm, Llandough, on 26 November 1959 (BNA public snippet)"
+    },
+    {
+     "ref": "CE-2026-0094",
+     "label": "Free index tests: no Butler birth with a Buckler or Williams mother in East Glamorgan or Cardiff, 1946–1960"
+    },
+    {
      "ref": null,
-     "label": "Family account, 27 Oct 2026"
+     "label": "Family account, 27 Oct 2026 (five daughters, names held back at the family’s request)"
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": 1954,
+   "gaps": [
+    "Exact birth date and address: not published here (living person); the index gives the quarter and district only",
+    "The 1959 “Mary Butler” newspaper item being Mary Buckler: hypothesis only, supported by the birth index, not proved",
+    "Marriage and later life: not yet found"
+   ],
+   "col": 6
   },
   {
    "id": "SIS-0004",
@@ -723,7 +780,11 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Birth entry: not identified in the East Glamorgan birth index 1946–1960 (searched 19 December 2026); births before 1946 were not searched in that test"
+   ],
+   "col": 7
   },
   {
    "id": "SIS-0005",
@@ -752,7 +813,11 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Birth entry: not identified in the East Glamorgan birth index 1946–1960 (searched 19 December 2026); births before 1946 were not searched in that test"
+   ],
+   "col": 8
   },
   {
    "id": "LV-0004",
