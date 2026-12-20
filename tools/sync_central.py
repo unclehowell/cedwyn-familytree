@@ -15,7 +15,7 @@ OUT = ROOT / 'public' / 'data' / 'central.json'   # served at /familytree/data/c
 ids = set()
 for g in NEEDS:
     for f in sorted(ROOT.glob(g)):
-        ids |= set(re.findall(r'\b(?:EV|MR|AR)-\d{4}\b', f.read_text(encoding='utf-8')))
+        ids |= set(re.findall(r'\b(?:EV|MR|AR)-\d{4}\b|\bCE-\d{4}-\d{4}\b', f.read_text(encoding='utf-8')))  # includes CE-YYYY-NNNN catalogue-candidate refs (e.g. CE-2026-0151) as well as EV/MR/AR
 items, miss, cat, total, off = {}, [], {}, None, 0
 try:   # paged list reads (/api/catalogue?limit=500&offset=N, edge-cached), not one uncached request per ID (8 Nov 2026, D1 read load)
     while True:
