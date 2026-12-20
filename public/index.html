@@ -106,4 +106,31 @@ fetch("/familytree/people.json",{cache:"no-cache"}).then(function(r){return r.js
  DATA=d;d.people.forEach(function(p){BY[p.id]=p;});draw();
  var h=(location.hash||"").slice(1).toUpperCase();if(h&&BY[h])open(h);});
 })();
+</script>
+<script>
+/* Owner 20 Dec 2026: family tree chrome tidy. Page-scoped only. */
+(function(){"use strict";
+function tidy(){
+ document.querySelectorAll('a[href]').forEach(function(a){
+  var t=(a.textContent||'').trim().toLowerCase(),h=a.getAttribute('href')||'';
+  if(/e-?books?\b/.test(t)||/new records by email/.test(t)||/\/ebooks?\//.test(h)&&/e-?book/.test(t))a.style.display='none';
+ });
+ document.querySelectorAll('span,div,small,p,li,a,button').forEach(function(e){
+  if(e.children.length===0&&/^v?1\.2\.0$/.test((e.textContent||'').trim()))e.style.display='none';
+ });
+ var foot=document.querySelector('footer')||document.querySelector('[class*=footer i]');
+ var movers=document.querySelectorAll('#ghf-agent-footer,#cedwyn-guestbook,[data-cw-legend]');
+ if(foot){movers.forEach(function(e){if(!foot.contains(e))foot.appendChild(e);});
+  document.querySelectorAll('details').forEach(function(e){
+   if(/page versions|change ?log|guest ?book/i.test(e.textContent||'')&&!foot.contains(e))foot.appendChild(e);});}
+ document.querySelectorAll('body *').forEach(function(e){
+  if(e.id==='zoom'||e.id==='sheet'||e.id==='stage')return;
+  var s=getComputedStyle(e);if(s.position!=='fixed')return;
+  var r=e.getBoundingClientRect();
+  if(r.left<90&&innerHeight-r.bottom<190&&r.width>0&&r.width<76&&r.height>0&&r.height<76)e.style.display='none';
+ });
+}
+tidy();var n=0,iv=setInterval(function(){tidy();if(++n>20)clearInterval(iv);},500);
+new MutationObserver(tidy).observe(document.documentElement,{childList:true,subtree:true});
+})();
 </script></body></html>
