@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "gaps": [
+    {"id":"gap-001","label":"Earlier Great House household","missing":"The link to the later Williams household is not established.","next":"Compare the original household schedules and the marriage or probate record for the proposed link."},
+    {"id":"gap-002","label":"Early twentieth-century handover","missing":"The identities behind the tenancy transition must be checked separately from the family relationships.","next":"Compare references to the occupier and the later tenancy with an original record that names the people and states their relationship."},
+    {"id":"gap-003","label":"Farm survey household","missing":"An occupier in a survey does not identify a parent, spouse, or successor.","next":"Check a record that states the proposed relationship before joining this evidence to a branch."}
+  ],
+  "context": [
+    {"title":"Great House Farm survey","url":"https://discovery.nationalarchives.gov.uk/details/r/04ef7668-3b44-4939-8ee8-15e5eb15f2a3","note":"The official farm survey reference can establish occupation. It does not by itself establish kinship or ownership."},
+    {"title":"Cydwin lease assignment, 1739/40","url":"https://archives.library.wales/index.php/assignment-of-lease-for-1000-years-of-cydwin-in-manor-of-llandough","note":"This catalogue entry describes a lease assignment. It is a land record, not evidence of a Williams family relationship or of the exact farm parcel."}
+  ]
+}
