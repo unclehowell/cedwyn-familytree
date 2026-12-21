@@ -23,8 +23,10 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 #sheet h4{margin:.8em 0 .2em}#sheet ul{margin:.2em 0;padding-left:1.1em}
 .gen{fill:#8b8b95;font-size:13px;opacity:.75}
 #sheet .pl{opacity:.9;margin:.25em 0}#sheet .bs{display:block;font-size:.86em;opacity:.85;margin-top:2px}#sheet .lk{font-style:italic;opacity:.8}
+#tree-open-branches{position:fixed;z-index:19;left:14px;bottom:calc(64px + env(safe-area-inset-bottom));border:1px solid #777;border-radius:7px;padding:9px 12px;background:Canvas;color:CanvasText;min-height:24px;text-underline-offset:.18em}
 </style></head><body>
 <div id="stage" role="group" aria-label="The family tree"></div>
+<a id="tree-open-branches" href="research/">Open branches</a>
 <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
 <div id="sheet" role="dialog" aria-modal="true" hidden><button class="x" id="sh-x" aria-label="Close">×</button><div id="sh-b"></div></div>
 <script>
