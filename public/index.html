@@ -9,7 +9,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 #stage svg{position:absolute;left:0;top:0;transform-origin:0 0}
 #stage svg text{fill:currentColor;font-family:inherit}
 .nd rect{fill:none;stroke:none}
-.nd.gap{opacity:.45}.nd.ph{opacity:.28}.nd.gap text{fill:#8b8b95;font-style:italic}
+.nd.gap{opacity:.55}.nd.ph{opacity:.66}.nd.gap text{fill:#7c8590;font-style:italic}.nd.ph .nm{fill:#7c8590;font-style:italic}.phbox{fill:rgba(127,127,127,.06);stroke:#9aa3ad;stroke-width:2;stroke-dasharray:10 8}.phtag{font-size:18px;fill:#8b95a1;font-weight:700;letter-spacing:1.5px}#legend{position:fixed;left:12px;bottom:8px;z-index:20;font-size:13px;opacity:.8;pointer-events:none}
 .nd .sil{fill:#8a5a00;opacity:1;stroke:#5c3d00;stroke-width:2}.nd .sil.manor{fill:#c9a227;stroke:#8f2d1e;stroke-width:2}
 .nd{cursor:pointer}.nd .nm{font-size:40px;font-weight:700}.nd .dt{font-size:30px;opacity:.9}
 .ln{fill:none;stroke:#6b5b3e;stroke-width:2}.ln.manor{stroke:#8f2d1e;stroke-width:2}.ln.d{stroke-dasharray:5 4;opacity:.85}
@@ -24,6 +24,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 #sheet .pl{opacity:.9;margin:.25em 0}#sheet .bs{display:block;font-size:.86em;opacity:.85;margin-top:2px}#sheet .lk{font-style:italic;opacity:.8}
 </style></head><body>
 <div id="stage" role="group" aria-label="The family tree"></div>
+<div id="legend">Dashed box = placeholder, not a proven person</div>
 <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
 <div id="sheet" role="dialog" aria-modal="true" hidden><button class="x" id="sh-x" aria-label="Close">×</button><div id="sh-b"></div></div>
 <script>
@@ -54,14 +55,14 @@ stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up
 stage.addEventListener("click",function(e){if(moved>6){e.stopPropagation();e.preventDefault();moved=0;}},true);
 function pos(p,g0){return{x:CX(p.col),y:TOP+(p.gen-g0)*RH};}
 
-function manorYears(p){try{if(typeof p.manor_years==="number")return p.manor_years;var t=((p.place||"")+" "+(p.summary||""));if(!/Great House|Ty Mawr|Tŷ Mawr|manor house/i.test(t))return 0;var re=/(1[6-9]\d\d|20[0-2]\d)/g;var d=((p.dates||"")+" "+(p.summary||"")).match(re)||[];var u=[];d.forEach(function(y){if(u.indexOf(y)<0)u.push(y);});if(u.length>=2){var a=+u[0],b=+u[u.length-1];if(b>a&&b-a<100)return b-a;}return 1;}catch(e){return 0;}}
+function manorYears(p){try{if(p.ph||p.gap)return 0;if(typeof p.manor_years==="number")return p.manor_years;var t=((p.place||"")+" "+(p.summary||""));if(!/Great House|Ty Mawr|Tŷ Mawr|manor house/i.test(t))return 0;var re=/(1[6-9]\d\d|20[0-2]\d)/g;var d=((p.dates||"")+" "+(p.summary||"")).match(re)||[];var u=[];d.forEach(function(y){if(u.indexOf(y)<0)u.push(y);});if(u.length>=2){var a=+u[0],b=+u[u.length-1];if(b>a&&b-a<100)return b-a;}return 1;}catch(e){return 0;}}
 function draw(){
  var ps=DATA.people.filter(function(p){return p.diagram!==false;});
  var hasChild={};ps.forEach(function(c){(c.parents||[]).forEach(function(x){hasChild[x.id]=1;});});
  var extra=[];ps.slice().forEach(function(p){if(p.gen>=7||p.gap&&/Children|Grandchildren/.test(p.name))return;
-  if(!hasChild[p.id]&&p.gen>=5)extra.push({id:"PH-"+p.id,name:"Child",dates:"",gen:p.gen+1,col:p.col,sex:"m",gap:true,ph:true,parents:[{id:p.id,link:"dashed"}],summary:""});
+  if(!hasChild[p.id]&&p.gen>=5)extra.push({id:"PH-"+p.id,name:"Unknown child (placeholder)",dates:"",gen:p.gen+1,col:p.col,sex:"m",gap:true,ph:true,parents:[{id:p.id,link:"dashed"}],summary:""});
   var kids=ps.filter(function(c){return(c.parents||[]).some(function(x){return x.id===p.id;});});
-  if(kids.length&&kids.every(function(c){return(c.parents||[]).length<2;})&&!(p.spouses||p.spouse))extra.push({id:"CP-"+p.id,name:"Co-parent",dates:"",gen:p.gen,col:p.col+1,sex:p.sex==="f"?"m":"f",gap:true,ph:true,parents:[],summary:""});});
+  if(kids.length&&kids.every(function(c){return(c.parents||[]).length<2;})&&!(p.spouses||p.spouse))extra.push({id:"CP-"+p.id,name:"Unknown co-parent (placeholder)",dates:"",gen:p.gen,col:p.col+1,sex:p.sex==="f"?"m":"f",gap:true,ph:true,parents:[],summary:""});});
  extra.forEach(function(e){if(!ps.some(function(p){return p.gen===e.gen&&p.col===e.col;}))ps.push(e);});
 var g0=Math.min.apply(null,ps.map(function(p){return p.gen;})),g1=Math.max.apply(null,ps.map(function(p){return p.gen;}));
  var used={};ps.forEach(function(p){if(p.col==null){var c=0;while(used[p.gen+":"+c])c++;p.col=c;}used[p.gen+":"+p.col]=1;});
@@ -85,10 +86,11 @@ var g0=Math.min.apply(null,ps.map(function(p){return p.gen;})),g1=Math.max.apply
    el("path",{d:"M"+o.x+" "+o.y+"V"+by,"class":"ln"+(allD?" d":"")+(gmy?" manor":""),style:gst},gl);
    el("path",{d:"M"+Math.min.apply(null,xs)+" "+by+"H"+Math.max.apply(null,xs),"class":"ln"+(allD?" d":"")+(gmy?" manor":""),style:gst},gl);
    G.k.forEach(function(e){var p=pos(e.c,g0);var emy=Math.max(manorYears(e.c),gmy);var est=emy?{stroke:"#8f2d1e","stroke-width":MANOR_W}:{};el("path",{d:"M"+p.x+" "+by+"V"+p.y,"class":"ln"+(e.d?" d":"")+(emy?" manor":""),style:est},gl);});});
- ps.forEach(function(p){var a=pos(p,g0),g=el("g",{"class":"nd"+(p.gap?" gap":"")+(p.ph?" ph":"")+(p.living?" liv":""),tabindex:"0",role:"button","aria-label":p.name},gn);
+ ps.forEach(function(p){var a=pos(p,g0),g=el("g",{"class":"nd"+(p.gap?" gap":"")+(p.ph?" ph":"")+(p.living?" liv":""),tabindex:"0",role:"button","aria-label":(p.ph?"Placeholder: ":"")+p.name},gn);
+   var lines=wrap(p.name,16),y0=a.y+NAME_Y;
+   if(p.ph){el("rect",{x:a.x-NW/2+16,y:a.y+2,width:NW-32,height:NAME_Y+lines.length*LINE_H+50,rx:18,"class":"phbox"},g);var tg=el("text",{x:a.x,y:y0+lines.length*LINE_H+32,"text-anchor":"middle","class":"phtag"},g);tg.textContent="PLACEHOLDER";}
    var sil=p.sex==="f"?"M0-34a13 13 0 1 1 .1 0M-16-6q16-12 32 0l6 26h-44z":"M0-34a13 13 0 1 1 .1 0M-18-4q18-10 36 0l4 24h-44z";
    var ym=manorYears(p);el("path",{d:sil,transform:"translate("+a.x+","+(a.y+48)+") scale(1.45)","class":"sil"+(ym?" manor":""),style:ym?{stroke:"#8f2d1e","stroke-width":MANOR_W,fill:"#c9a227"}:{}},g);
-   var lines=wrap(p.name,16),y0=a.y+NAME_Y;
    lines.forEach(function(s,i){var tx=el("text",{x:a.x,y:y0+i*LINE_H,"text-anchor":"middle","class":"nm"},g);tx.textContent=s;});
    var dt=el("text",{x:a.x,y:y0+lines.length*LINE_H+4,"text-anchor":"middle","class":"dt"},g);dt.textContent=p.dates||"";
    g.addEventListener("click",function(){open(p.id);});
@@ -97,9 +99,10 @@ var g0=Math.min.apply(null,ps.map(function(p){return p.gen;})),g1=Math.max.apply
 function who(id){var p=BY[id];return p?'<a href="#'+esc(id.toLowerCase())+'" data-go="'+esc(id)+'">'+esc(p.name)+"</a>":esc(id);}
 function basis(x){return x.basis?' <span class="bs">'+esc(x.basis)+'</span>':"";}
 function lk(x){return x.link&&x.link!=="solid"?' <span class="lk">'+(x.link==="family"?"family account":"probable \u2014 not proved")+'</span>':"";}
-function open(id){var p=BY[id];if(!p)return;var h="<h3>"+esc(p.name)+"</h3><p><strong>"+esc(p.dates||"")+"</strong></p>";
+function open(id){var p=BY[id];if(!p)return;var h="<h3>"+esc(p.name)+"</h3>"+(p.ph?"<p class=\"pl\"><strong>Placeholder — not a proven person; unknown name or identity.</strong></p>":"")+"<p><strong>"+esc(p.dates||"")+"</strong></p>";
  if(p.place)h+="<p class=\"pl\">"+esc(p.place)+"</p>";
  if(p.summary)h+="<p>"+esc(p.summary)+"</p>";
+ if(p.addresses)h+="<p class=\"pl\"><strong>Gap addressed:</strong> "+esc(p.addresses)+"</p>";
  var par=(p.parents||[]).filter(function(x){return BY[x.id];});
  if(par.length)h+="<h4>Parents</h4><ul>"+par.map(function(x){return"<li>"+who(x.id)+lk(x)+basis(x)+"</li>";}).join("")+"</ul>";
  var sps=(p.spouses||(p.spouse?[p.spouse]:[])).filter(function(x){return BY[x.id];});if(sps.length)h+="<h4>Married</h4><ul>"+sps.map(function(x){return"<li>"+who(x.id)+lk(x)+basis(x)+"</li>";}).join("")+"</ul>";
@@ -112,7 +115,7 @@ document.getElementById("sheet").addEventListener("click",function(e){var a=e.ta
 window.addEventListener("resize",apply);
 function getData(){return fetch("people.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch("/familytree/people.json",{cache:"no-cache"}).then(function(r){return r.json();});});}
 /* v0.10.0: apply the dated evidence overlays in order on top of the base people.json (idempotent; an overlay at or below the loaded version is skipped, added items dedupe). */
-var OVERLAYS=["people-2026-12-21.a.json","people-2026-12-21.b.json","people-2026-12-21.c.json","people-2026-12-21.d1.json","people-2026-12-21.d2.json","people-2026-12-21.d3.json","people-2026-12-21.d4.json","people-2026-12-21.d5.json"];
+var OVERLAYS=["people-2026-12-21.a.json","people-2026-12-21.b.json","people-2026-12-21.c.json","people-2026-12-21.d1.json","people-2026-12-21.d2.json","people-2026-12-21.d3.json","people-2026-12-21.d4.json","people-2026-12-21.d5.json","people-2026-12-24.f.json"];
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function vnum(v){return String(v||"0").split(".").map(function(x){return parseInt(x,10)||0;});}
 function newer(a,b){var x=vnum(a),y=vnum(b);for(var i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;}
