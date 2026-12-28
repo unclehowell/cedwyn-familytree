@@ -77,3 +77,11 @@ Coverage found (why free sweep cannot close cell): Glamorgan FHS Baptisms Index 
 Settling records (unchanged, now precisely routed): Leckwith marriage register original 27 Apr 1824 (witnesses/parishes/signatures, banns vs licence); Leckwith baptism c.1828 John son of John (mother named?); Amelia Jenkins baptism c.1795–1805 naming parents (Edward/Rachel?); Rachel Mathew–Edward Jenkins marriage c.1790–1810 Leckwith/Llandough/Penarth; Leckwith burials 1800–1840 Jenkins/Mathew/Williams.
 Unknowns queued exact (no prompt this run): append to existing amalgamated HubSpot drafts to Glamorgan Archives and to Glamorgan FHS (existing record-request issue https://github.com/unclehowell/bucklerfamily-estate/issues/280) — clarification + label-vs-contents check on Leckwith register volumes/index entries above, preservation request, officer identification. Gate applies, nothing sent. Queue file: ~/workspace/goals/buckler-family-estate-research/hidden_files/familytree-dragnet-cell1-queued-2026-12-28.md
 Next cell: (2) Bonvilston Williams 1780–1830.
+
+## Expansion, owner 28 Dec 2026 20:27 GMT
+"Do for everyone. We need to capture all details." Free-index capture
+expands to every person — Catherine first, then all tree/catalogue
+persons within scope — graded proved/candidate/testimony, sourced,
+living initial + birth year only publicly, nothing paid. Confirmed
+details fold into the tree as batches land; unconfirmed stay gaps,
+never resolved by guesswork.
