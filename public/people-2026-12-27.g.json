@@ -1,0 +1,69 @@
+{
+ "version": "0.13.0",
+ "synced_utc": "2026-12-27T20:37:00Z",
+ "edition": "Family tree v0.13.0 (27 December 2026): living-person initial rule applied to R. Buckler and to source labels naming living people; Fred Buckler's placeholder father shown on the diagram beside the placeholder mother; remarriage row offset honoured by the renderer so B. Buckler and J. Sloper sit below the sibling row; overlay loading fixed so no patch is silently skipped and no missing file is fetched.",
+ "versions_add": [
+  {
+   "v": "0.13.0",
+   "date": "27 December 2026",
+   "price": "Free",
+   "change": "Living people shown by initial and birth year only, including in source labels; placeholder father of Fred Buckler shown; remarriage shown below the sibling row; overlay patches all applied in order, highest version shown."
+  }
+ ],
+ "people_patch": {
+  "LV-0004": {
+   "name": "R. Buckler"
+  },
+  "LV-0003": {
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 27 Oct 2026; remarriage to J. Sloper, family account 19 Dec 2026"
+    }
+   ],
+   "spouses": [
+    {
+     "id": "GAP-0004",
+     "link": "family",
+     "basis": "Family account, 27 Oct 2026."
+    },
+    {
+     "id": "LV-0015",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: remarried to J. Sloper."
+    }
+   ]
+  },
+  "LV-0005": {
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 27 Oct 2026; family correction, 19 Dec 2026: Mary and Amy/Amelia are the same person, B. Snapper's mother"
+    }
+   ]
+  },
+  "GAP-0002": {
+   "diagram": true
+  },
+  "GAP-0005": {
+   "name": "Unknown Williams (John Doe placeholder)",
+   "summary": "Placeholder — not a real person. Gap addressed: father of John Williams the elder (PE-0001); no record read names him; Thomas Williams (PE-0017) is a possible candidate only.",
+   "sources": [
+    {
+     "ref": null,
+     "label": "Gap: no record names the father of John Williams the elder; Thomas Williams (PE-0017) possible only"
+    }
+   ]
+  },
+  "GAP-0006": {
+   "name": "Unknown Williams (Jane Doe placeholder)",
+   "summary": "Placeholder — not a real person. Gap addressed: mother of John Williams the elder (PE-0001); no record read names her.",
+   "sources": [
+    {
+     "ref": null,
+     "label": "Gap: no record names the mother of John Williams the elder"
+    }
+   ]
+  }
+ }
+}
