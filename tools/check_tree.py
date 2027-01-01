@@ -37,11 +37,19 @@ def main():
     for name in overlays:
         if not (PUBLIC / name).exists():
             errors.append(f"overlay listed but missing: {name}")
-    if "labelScale" not in html or "0.3/view.k" not in html:
+    # v0.14.0: the page code lives in public/tree.js, public/app.js and public/chrome.js.
+    script = html
+    for extra in ("tree.js", "app.js", "chrome.js"):
+        extra_path = PUBLIC / extra
+        if not extra_path.exists():
+            errors.append(f"script listed but missing: {extra}")
+            continue
+        script += extra_path.read_text()
+    if "labelScale" not in script or "0.3/view.k" not in script:
         errors.append("label counter-scale missing (9px floor at full zoom-out)")
-    if "page versions" not in html.lower() or "new records by email" not in html.lower():
+    if "page versions" not in script.lower() or "new records by email" not in script.lower():
         errors.append("chrome removal (e-books/email/page versions) missing")
-    if "rowOffset" not in html.split("function pos")[1].split("}")[0]:
+    if "rowOffset" not in script.split("function pos")[1].split("}")[0]:
         errors.append("renderer pos() does not honour rowOffset (remarriage row)")
 
     data = json.loads((PUBLIC / "people.json").read_text())
@@ -107,6 +115,20 @@ def main():
             first = (p.get("name") or "").split(" ")[0]
             if len(first) > 2:
                 errors.append(f"{p['id']}: living person shown with full first name {p.get('name')!r}")
+        # v0.14.0: years at the house are explicit data only (owner rule, 1 Jan 2027).
+        if "manor_years" in p:
+            my = p["manor_years"]
+            if isinstance(my, bool) or not isinstance(my, (int, float)) or my != my or my <= 0:
+                errors.append(f"{p['id']}: manor_years must be a positive number, got {my!r}")
+            if p.get("ph") or p.get("gap"):
+                errors.append(f"{p['id']}: manor_years set on a placeholder/gap")
+            mb = p.get("manor_basis")
+            if not isinstance(mb, str) or not mb.strip():
+                errors.append(f"{p['id']}: manor_years without manor_basis")
+            elif not re.match(r"^(Known|Estimated)\b", mb):
+                errors.append(f"{p['id']}: manor_basis must start with Known or Estimated")
+        elif p.get("manor_basis"):
+            errors.append(f"{p['id']}: manor_basis without manor_years")
     if data.get("version") != highest:
         errors.append(f"final version {data.get('version')} != highest declared {highest}")
 
@@ -133,8 +155,10 @@ def main():
     if not (ROOT / "index.html").exists():
         errors.append("root index.html redirect missing (github.io mirror entry)")
 
+    manor_n = sum(1 for p in data["people"] if "manor_years" in p)
     print(f"people={len(data['people'])} version={data.get('version')} overlays={len(overlays)} "
-          f"slice={len(held)}/{len(cited)} cited records held, {len(listed_missing)} not in centre")
+          f"manor_years={manor_n} slice={len(held)}/{len(cited)} cited records held, "
+          f"{len(listed_missing)} not in centre")
     if errors:
         for e in errors:
             print("FAIL:", e)
