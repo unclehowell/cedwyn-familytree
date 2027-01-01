@@ -115,6 +115,20 @@ def main():
             first = (p.get("name") or "").split(" ")[0]
             if len(first) > 2:
                 errors.append(f"{p['id']}: living person shown with full first name {p.get('name')!r}")
+        # v0.14.0: years at the house are explicit data only (owner rule, 1 Jan 2027).
+        if "manor_years" in p:
+            my = p["manor_years"]
+            if isinstance(my, bool) or not isinstance(my, (int, float)) or my != my or my <= 0:
+                errors.append(f"{p['id']}: manor_years must be a positive number, got {my!r}")
+            if p.get("ph") or p.get("gap"):
+                errors.append(f"{p['id']}: manor_years set on a placeholder/gap")
+            mb = p.get("manor_basis")
+            if not isinstance(mb, str) or not mb.strip():
+                errors.append(f"{p['id']}: manor_years without manor_basis")
+            elif not re.match(r"^(Known|Estimated)\b", mb):
+                errors.append(f"{p['id']}: manor_basis must start with Known or Estimated")
+        elif p.get("manor_basis"):
+            errors.append(f"{p['id']}: manor_basis without manor_years")
     if data.get("version") != highest:
         errors.append(f"final version {data.get('version')} != highest declared {highest}")
 
@@ -141,8 +155,10 @@ def main():
     if not (ROOT / "index.html").exists():
         errors.append("root index.html redirect missing (github.io mirror entry)")
 
+    manor_n = sum(1 for p in data["people"] if "manor_years" in p)
     print(f"people={len(data['people'])} version={data.get('version')} overlays={len(overlays)} "
-          f"slice={len(held)}/{len(cited)} cited records held, {len(listed_missing)} not in centre")
+          f"manor_years={manor_n} slice={len(held)}/{len(cited)} cited records held, "
+          f"{len(listed_missing)} not in centre")
     if errors:
         for e in errors:
             print("FAIL:", e)
