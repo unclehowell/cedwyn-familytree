@@ -37,11 +37,19 @@ def main():
     for name in overlays:
         if not (PUBLIC / name).exists():
             errors.append(f"overlay listed but missing: {name}")
-    if "labelScale" not in html or "0.3/view.k" not in html:
+    # v0.14.0: the page code lives in public/tree.js, public/app.js and public/chrome.js.
+    script = html
+    for extra in ("tree.js", "app.js", "chrome.js"):
+        extra_path = PUBLIC / extra
+        if not extra_path.exists():
+            errors.append(f"script listed but missing: {extra}")
+            continue
+        script += extra_path.read_text()
+    if "labelScale" not in script or "0.3/view.k" not in script:
         errors.append("label counter-scale missing (9px floor at full zoom-out)")
-    if "page versions" not in html.lower() or "new records by email" not in html.lower():
+    if "page versions" not in script.lower() or "new records by email" not in script.lower():
         errors.append("chrome removal (e-books/email/page versions) missing")
-    if "rowOffset" not in html.split("function pos")[1].split("}")[0]:
+    if "rowOffset" not in script.split("function pos")[1].split("}")[0]:
         errors.append("renderer pos() does not honour rowOffset (remarriage row)")
 
     data = json.loads((PUBLIC / "people.json").read_text())
