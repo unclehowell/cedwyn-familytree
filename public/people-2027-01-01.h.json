@@ -1,0 +1,182 @@
+{
+ "edition": "2027-01-01",
+ "base": "0.13.0",
+ "version": "0.14.0",
+ "synced_utc": "2027-01-01T09:30:00Z",
+ "versions_add": [
+  {
+   "v": "0.14.0",
+   "date": "1 January 2027",
+   "price": "Free",
+   "change": "Restyle of the tree page. Three line and border thicknesses for years at the house: 25 or less thin, 26–74 medium, 75 or more thick. Explicit manor_years and manor_basis values added for nine people (seven estimated, marked est.). Text scraping for house years removed. Eight May 1770 entries from The Diary of William Thomas added as unlinked testimony or context candidates (not on the chart; listed under the Diary button)."
+  }
+ ],
+ "people_patch": {
+  "PE-0001": {
+   "manor_years": 12,
+   "manor_basis": "Known lower bound: named of Great House Farm in August 1852; dead by December 1864. Earlier years at the farm are likely but not dated."
+  },
+  "PE-0002": {
+   "manor_years": 36,
+   "manor_basis": "Estimated: at Great House Farm as wife of John Williams from the birth of her eldest known child c.1828 until her death in 1864; residence before 1852 not proved."
+  },
+  "PE-0003": {
+   "manor_years": 53,
+   "manor_basis": "Estimated: succeeded his father in the tenancy in 1855 (1904 report) and died 17 July 1908."
+  },
+  "PE-0004": {
+   "manor_years": 63,
+   "manor_basis": "Estimated: at Great House Farm by the early 1850s (eldest child William married in 1852) until her death there on 23 December 1915."
+  },
+  "PE-0005": {
+   "manor_years": 46,
+   "manor_basis": "Estimated: born at Llandough c.1867; at Great House Farm in the 1881 census; named of Great House Farm in her 1913 marriage notice, which ended her residence."
+  },
+  "PE-0006": {
+   "manor_years": 82,
+   "manor_basis": "Known: born at Great House Farm c.1868; there in the 1871 and 1881 censuses; 1889 orchard case; 1939 tenant; died in the 1950s."
+  },
+  "PE-0008": {
+   "manor_years": 70,
+   "manor_basis": "Known: born at the farmhouse (Tŷ Mawr) on 10 August 1913, lived there all her life, and died there on 26 March 1983."
+  },
+  "PE-0009": {
+   "manor_years": 31,
+   "manor_basis": "Estimated: married Nancy Williams in 1936 and raised seven children in the farmhouse; died in 1967."
+  },
+  "PE-0010": {
+   "manor_years": 51,
+   "manor_basis": "Known: born at Great House Farm in 1937; at the farm until 1988."
+  }
+ },
+ "people_add": [
+  {
+   "id": "DY-0001",
+   "name": "Joan Thomas",
+   "dates": "buried 27 Apr 1770",
+   "place": "Wenwoe",
+   "sex": "f",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — not linked to this family yet",
+   "summary": "Buried at Wenwoe: Joan Thomas, daughter of Charles Thomas of Dyffryn and granddaughter of Abraham Andrew of Wenwoe. About 21 years of age; died after seven days of severe fever.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0002",
+   "name": "Elizabeth Mathew, alias Thomas",
+   "dates": "buried 2 May 1770",
+   "place": "Michaelstone super Eley",
+   "sex": "f",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — not linked to this family yet",
+   "summary": "Mother of the diarist William Thomas. Buried at Michaelstone super Eley after eleven full weeks and three days of sickness. Aged 81 years and nearly seven months; born at old Michaelmas 1688.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0003",
+   "name": "William Rees of Carphilly",
+   "dates": "buried 9 May 1770",
+   "place": "Quaker's Yard, Cardiff",
+   "sex": "m",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — not linked to this family yet",
+   "summary": "Formerly a Methodist. Buried in the Quaker's Yard in Cardiff. Between 60 and 70 years of age.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0004",
+   "name": "Martha Jones, alias Joseph",
+   "dates": "buried 11 May 1770",
+   "place": "Wenwoe",
+   "sex": "f",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — not linked to this family yet",
+   "summary": "Widow and former old school mistress. Mother of Philip Joseph and granddaughter of the Revd. Mr Jones of Llanvthes, deceased. 87 years of age.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0005",
+   "name": "Edmund Vaughan of Corner's Well",
+   "dates": "buried 17 May 1770",
+   "place": "Llandough juxta Penarth",
+   "sex": "m",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — local context candidate, not linked",
+   "summary": "About 80 years of age. He had sold a good piece of freehold, the house and land by the church in Llandough, to Mathewes of Landaff. The holding was said to have been given by one of the Herberts of Coggan Pill to one of his forefathers more than 200 years earlier; he was a servant with Herbert.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0006",
+   "name": "Evan Rimbrion of Eley",
+   "dates": "married 18 May 1770",
+   "place": "Llandough juxta Penarth",
+   "sex": "m",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — local context candidate, not linked",
+   "summary": "Married at Llandough juxta Penarth to the servant maid of John John of Llandough. Invited wedding; about £4 spent.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0007",
+   "name": "Mr John Lewelin",
+   "dates": "first night 26 May 1770",
+   "place": "Ryglyn's Hall",
+   "sex": "m",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — not linked to this family yet",
+   "summary": "Slept his first night at his new seat, Ryglyn's Hall, which he had been three years in building.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  },
+  {
+   "id": "DY-0008",
+   "name": "Robert Jones of Fonn Esqr. and Miss Lloyd",
+   "dates": "married 26 Apr 1770",
+   "place": "Cardiff",
+   "sex": "m",
+   "diagram": false,
+   "diary": true,
+   "status": "testimony — not linked to this family yet",
+   "summary": "Robert Jones of Fonn Esqr. married Miss Lloyd, daughter of Edmond Lloyd of Cardiff, deceased, as his second wife. She was the only child of her parents. Great rejoicing at Cardiff, Penmark and St. Faggans, with ringing of bells.",
+   "sources": [
+    {
+     "label": "The Diary of William Thomas 1762–1795, abridged and edited by R. T. W. Denning from a transcript by J. B. Davies and G. H. Rhys, p.236 (May 1770)"
+    }
+   ]
+  }
+ ]
+}
